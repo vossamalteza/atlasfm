@@ -13,12 +13,12 @@ Tudo em um único `index.html`. Para adicionar um idioma, copie o bloco `en` em 
 
 ## Logos
 
-A pasta [`logos/`](logos/) tem a logo oficial em português do Brasil e versões em inglês e espanhol, todas em PNG sem fundo:
+A pasta [`logos/`](logos/) tem a logo do MALTAFM nos três idiomas do app, em PNG sem fundo e alta resolução:
 
-| Arquivo | Slogan |
-|---|---|
-| `maltafm-pt-br.png` | Rádios do mundo todo, em todo lugar (oficial) |
-| `maltafm-en-anywhere-anytime.png` | Radios from around the world, anywhere, anytime (usada no app) |
-| `maltafm-en-anywhere.png` | Radios from all over the world, anywhere |
-| `maltafm-es-en-todo-lugar.png` | Radios de todo el mundo, en todo lugar (usada no app) |
-| `maltafm-es-en-cualquier-lugar.png` | Radios de todo el mundo, en cualquier lugar |
+| Arquivo | Idioma | Slogan |
+|---|---|---|
+| `maltafm-pt-br.png` | 🇧🇷 Português (Brasil), oficial | Rádios do mundo todo, em todo lugar |
+| `maltafm-en.png` | 🇺🇸 English | Radios from around the world, anywhere, anytime |
+| `maltafm-es.png` | 🇪🇸 Español | Radios de todo el mundo, en todo lugar |
+
+Os arquivos `app-en.webp` e `app-es.webp` são versões menores usadas pelo app quando o idioma é inglês ou espanhol.
