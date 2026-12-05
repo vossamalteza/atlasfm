@@ -146,6 +146,7 @@ input[type=range]{flex:1;accent-color:var(--pink);max-width:120px}
 .lopt{gap:14px}.lopt span{flex:1}.lopt b{color:var(--cyan)}.lopt.on{background:var(--card)}
 .lrow{gap:8px}.lrow .label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:2px}
 .lbtns{flex:none}.addurl{white-space:nowrap;letter-spacing:.5px}
+.sep{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);padding:14px 6px 2px}
 </style>
 </head>
 <body>
@@ -246,7 +247,7 @@ en:{
 'Seu código de favoritos':'Your favorites code','Copie e mande pra você mesmo (WhatsApp, e-mail…). No outro aparelho, abra o MALTAFM → ⇄ Sincronizar → Colar.':'Copy it and send it to yourself (message, email…). On the other device, open MALTAFM → ⇄ Sync → Paste.','Copiar código':'Copy code','Código copiado! Agora é só colar no WhatsApp':'Code copied! Now paste it wherever you like','Segure o dedo no código pra copiar':'Long-press the code to copy it',
 'Colar favoritos':'Paste favorites','Cole o código que começa com MALTAFM1:':'Paste the code that starts with MALTAFM1:','Juntar com os meus':'Merge with mine','Substituir tudo':'Replace all','Código inválido. Confira se copiou ele inteiro':'Invalid code. Make sure you copied all of it','{0} favoritas importadas!':'{0} favorites imported!',
 'Adicionar rádio por link':'Add a station by link','Cole o link da transmissão (termina em .mp3, .aac, .m3u8 ou parecido).':'Paste the stream link (ends in .mp3, .aac, .m3u8 or similar).','Nome da rádio':'Station name','Ex: Minha Rádio FM':'e.g. My Radio FM','Link da transmissão':'Stream link','Link do logo (opcional)':'Logo link (optional)','Adicionar':'Add','Preencha o nome e um link que comece com http':'Enter a name and a link starting with http','Rádio adicionada!':'Station added!',
-'Nenhuma TV encontrada na mesma rede Wi-Fi':'No TV found on the same Wi-Fi network','Montando suas favoritas…':'Setting up your favorites…','Idioma':'Language','Todo o Brasil':'All of Brazil','Rádios de {0}':'Stations in {0}','Escolha o idioma':'Choose language','Feito em Belo Horizonte, Brasil 🇧🇷':'Made in Belo Horizonte, Brazil'
+'Nenhuma TV encontrada na mesma rede Wi-Fi':'No TV found on the same Wi-Fi network','Montando suas favoritas…':'Setting up your favorites…','Idioma':'Language','Todo o Brasil':'All of Brazil','Outras rádios com "{0}" no nome':'Other stations with "{0}" in the name','Rádios de {0} e região':'Stations in and around {0}','Mais rádios de {0}':'More stations in {0}','Rádios de {0}':'Stations in {0}','Escolha o idioma':'Choose language','Feito em Belo Horizonte, Brasil 🇧🇷':'Made in Belo Horizonte, Brazil'
 },
 es:{
 'MALTAFM — Rádios do mundo todo, em todo lugar':'MALTAFM — Radios de todo el mundo, en todas partes','Busque rádios, cidades ou estilos':'Busca radios, ciudades o géneros','Limpar busca':'Borrar búsqueda',
@@ -264,7 +265,7 @@ es:{
 'Seu código de favoritos':'Tu código de favoritos','Copie e mande pra você mesmo (WhatsApp, e-mail…). No outro aparelho, abra o MALTAFM → ⇄ Sincronizar → Colar.':'Cópialo y envíatelo (WhatsApp, correo…). En el otro dispositivo, abre MALTAFM → ⇄ Sincronizar → Pegar.','Copiar código':'Copiar código','Código copiado! Agora é só colar no WhatsApp':'¡Código copiado! Ahora pégalo donde quieras','Segure o dedo no código pra copiar':'Mantén pulsado el código para copiarlo',
 'Colar favoritos':'Pegar favoritos','Cole o código que começa com MALTAFM1:':'Pega el código que empieza con MALTAFM1:','Juntar com os meus':'Combinar con los míos','Substituir tudo':'Reemplazar todo','Código inválido. Confira se copiou ele inteiro':'Código inválido. Revisa que lo copiaste completo','{0} favoritas importadas!':'¡{0} favoritas importadas!',
 'Adicionar rádio por link':'Agregar radio por enlace','Cole o link da transmissão (termina em .mp3, .aac, .m3u8 ou parecido).':'Pega el enlace de la transmisión (termina en .mp3, .aac, .m3u8 o similar).','Nome da rádio':'Nombre de la radio','Ex: Minha Rádio FM':'Ej.: Mi Radio FM','Link da transmissão':'Enlace de la transmisión','Link do logo (opcional)':'Enlace del logo (opcional)','Adicionar':'Agregar','Preencha o nome e um link que comece com http':'Escribe un nombre y un enlace que empiece con http','Rádio adicionada!':'¡Radio agregada!',
-'Nenhuma TV encontrada na mesma rede Wi-Fi':'No se encontró ninguna TV en la misma red Wi-Fi','Montando suas favoritas…':'Preparando tus favoritas…','Idioma':'Idioma','Todo o Brasil':'Todo Brasil','Rádios de {0}':'Radios de {0}','Escolha o idioma':'Elige el idioma','Feito em Belo Horizonte, Brasil 🇧🇷':'Hecho en Belo Horizonte, Brasil'
+'Nenhuma TV encontrada na mesma rede Wi-Fi':'No se encontró ninguna TV en la misma red Wi-Fi','Montando suas favoritas…':'Preparando tus favoritas…','Idioma':'Idioma','Todo o Brasil':'Todo Brasil','Outras rádios com "{0}" no nome':'Otras radios con "{0}" en el nombre','Rádios de {0} e região':'Radios de {0} y alrededores','Mais rádios de {0}':'Más radios de {0}','Rádios de {0}':'Radios de {0}','Escolha o idioma':'Elige el idioma','Feito em Belo Horizonte, Brasil 🇧🇷':'Hecho en Belo Horizonte, Brasil'
 }};
 const detectLang=()=>{const n=(navigator.language||'pt-BR').toLowerCase();return n.startsWith('es')?'es':n.startsWith('en')?'en':'pt-BR'};
 let LANG=load('mfm_lang',null)||detectLang();
@@ -354,7 +355,7 @@ function render(arr,empty){
   for(const s of arr){STN.set(String(s.id),s);if(!logoOf(s))wantLogo(s)}
   if(!arr.length){list.innerHTML=`<div class="msg">${empty}</div>`;return}
   const F=tab==='fav';
-  list.innerHTML=arr.map((s,i)=>`<div class="st${cur&&cur.id===s.id?' cur':''}" data-i="${i}" role="button" tabindex="0">${F?`<span class="grip" aria-label="${L('Arrastar pra reordenar')}">⠿</span>`:''}${art(s)}<div class="meta"><b>${esc(s.name)}</b><span>${esc(sub(s))}</span></div>${F?`<button class="more" data-m="${i}" aria-label="${L('Opções')}">⋮</button>`:`<button class="fav${isFav(s.id)?' on':''}" data-f="${i}" aria-label="${L('Favoritar')}">${isFav(s.id)?'★':'☆'}</button>`}</div>`).join('');
+  list.innerHTML=arr.map((s,i)=>`${s._sep?`<div class="sep">${esc(s._sep)}</div>`:''}<div class="st${cur&&cur.id===s.id?' cur':''}" data-i="${i}" role="button" tabindex="0">${F?`<span class="grip" aria-label="${L('Arrastar pra reordenar')}">⠿</span>`:''}${art(s)}<div class="meta"><b>${esc(s.name)}</b><span>${esc(sub(s))}</span></div>${F?`<button class="more" data-m="${i}" aria-label="${L('Opções')}">⋮</button>`:`<button class="fav${isFav(s.id)?' on':''}" data-f="${i}" aria-label="${L('Favoritar')}">${isFav(s.id)?'★':'☆'}</button>`}</div>`).join('');
 }
 
 async function show(t){
@@ -383,38 +384,14 @@ const EXTRA_ST=[
   {id:'x-d2fm',name:'Rádio D2 FM 95.3',url:'https://centova5.transmissaodigital.com:20155/stream/',img:'https://cdn.tuningaradio.com/20260209/channel_7yALPrEW_24b8ec2957857f34ff71977547e71101.png',cc:'BR',country:'Brazil',state:'Minas Gerais',city:'Santa Rita do Sapucaí',home:'http://www.d2fm.com.br',tags:'pop,adult contemporary',br:0,codec:'',hls:false}
 ];
 let qSeq=0;
-// ===== Brasil: os 27 estados =====
-const UFS=[['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']];
-const ufBar=uf=>`<div class="cities"><button data-uf="" class="${uf?'':'on'}">${L('Todo o Brasil')}</button>${UFS.map(([c,n])=>`<button data-uf="${c}" class="${uf===c?'on':''}" title="${esc(n)}">${c}</button>`).join('')}</div>`;
-let ufSeq=0;
-async function brState(uf){
-  const my=++ufSeq;save('mfm_uf',uf);
-  const name=uf&&(UFS.find(x=>x[0]===uf)||[])[1];
-  $('#lbl').textContent=name?L('Rádios de {0}',name):L('Mais ouvidas do Brasil');
-  list.innerHTML=ufBar(uf)+`<div class="msg">${L('Sintonizando…')}</div>`;
-  const RB=p=>api(`/json/stations/search?${p}&order=clickcount&reverse=true&hidebroken=true`).catch(()=>[]);
-  let rows=[];
-  if(!name)rows=(await RB('countrycode=BR&limit=100')).map(slim);
-  else{
-    const plain=name.normalize('NFD').replace(/[̀-ͯ]/g,'');
-    const [a,b,c,ti]=await Promise.all([RB(`state=${encodeURIComponent(name)}&countrycode=BR&limit=200`),plain!==name?RB(`state=${encodeURIComponent(plain)}&countrycode=BR&limit=200`):Promise.resolve([]),RB(`state=${uf}&countrycode=BR&limit=50`),tuneSearch(name)]);
-    const seen=new Set(),nms=new Set();
-    for(const s of [...[...a,...b,...c].map(slim),...ti]){const n=nm(s.name).replace(/^radio/,'');if(seen.has(s.id)||nms.has(n))continue;seen.add(s.id);nms.add(n);rows.push(s)}
-  }
-  if(my!==ufSeq||tab!=='BR')return;
-  render(rows,L('Nada encontrado.'));
-  list.insertAdjacentHTML('afterbegin',ufBar(uf));
-  list.querySelector('.cities .on')?.scrollIntoView({inline:'center',block:'nearest'});
-}
-
 // ===== Busca ampla =====
 // Junta 3 fontes: catálogo Radio Browser (nome, estado, estilo e mapa), diretório TuneIn e a lista própria.
 // Busca por cidade ("Manaus", "belem", "Parintins") acha a cidade no mapa e traz as rádios num raio de 60 km.
 const nm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
 const GEO={};
-async function geocode(q){
-  const k=nm(q);if(k in GEO)return GEO[k];
-  try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&accept-language=pt-BR&q=${encodeURIComponent(q)}`);
+async function geocode(q,br){
+  const k=nm(q)+(br?'|br':'');if(k in GEO)return GEO[k];
+  try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&accept-language=pt-BR${br?'&countrycodes=br':''}&q=${encodeURIComponent(q)}`);
     const j=(await r.json())[0];
     GEO[k]=j&&['place','boundary'].includes(j.class)?{lat:+j.lat,lon:+j.lon,state:(j.address||{}).state||'',cc:((j.address||{}).country_code||'').toUpperCase()}:null}
   catch{GEO[k]=null}
@@ -433,43 +410,167 @@ async function tuneResolve(s){
   urls.sort((x,y)=>(y.startsWith('https')?1:0)-(x.startsWith('https')?1:0));
   s.alts=urls;s.url=urls[0];s.hls=/\.m3u8/i.test(s.url);return s.url;
 }
+// ===== Mapa do Brasil: estados e cidades (um bloco por região) =====
+// c = cidades | a = apelidos que levam a uma cidade
+const BR_GEO=[
+// --- Bloco 1: Pará ---
+{uf:'PA',n:'Pará',c:['Belém','Ananindeua','Marituba','Benevides','Santa Bárbara do Pará','Santarém','Marabá','Parauapebas','Canaã dos Carajás','Ourilândia do Norte','Tucumã','Castanhal','Abaetetuba','Barcarena','Cametá','Bragança','Capanema','Altamira','Tucuruí','Paragominas','Redenção','Xinguara','Conceição do Araguaia','São Félix do Xingu','Itaituba','Tailândia','Breves','Soure','Salinópolis','Óbidos','Oriximiná','Monte Alegre','Alenquer','Juruti','Jacundá','Moju','Igarapé-Miri','Vigia','Rondon do Pará','Dom Eliseu','Novo Repartimento','Uruará','Medicilândia','Santa Izabel do Pará','Mosqueiro','Icoaraci'],a:{'carajas':'Parauapebas','orilandia':'Ourilândia do Norte','serra dos carajas':'Parauapebas'}},
+// --- Bloco 2: Amazonas ---
+{uf:'AM',n:'Amazonas',c:['Manaus','Parintins','Itacoatiara','Manacapuru','Coari','Tefé','Tabatinga','Maués','Humaitá','Iranduba','Manicoré','Lábrea','Borba','Barreirinha','Nova Olinda do Norte','Autazes','São Gabriel da Cachoeira','Benjamin Constant','Presidente Figueiredo','Careiro','Careiro da Várzea','Boca do Acre','Eirunepé','Urucará','Urucurituba','Manaquiri','Rio Preto da Eva','Novo Airão','Itapiranga','Silves','Nhamundá','Boa Vista do Ramos','Codajás','Anori','Fonte Boa','São Paulo de Olivença','Santo Antônio do Içá','Atalaia do Norte','Apuí','Novo Aripuanã']},
+// --- Bloco 3: Nordeste e demais estados do Norte ---
+{uf:'MA',n:'Maranhão',c:['São Luís','Imperatriz','Timon','Caxias','Codó','Bacabal','Balsas','Santa Inês','Açailândia','Pinheiro','Chapadinha','Barra do Corda','São José de Ribamar','Paço do Lumiar','Grajaú','Presidente Dutra','Pedreiras','Itapecuru Mirim','Coroatá']},
+{uf:'PI',n:'Piauí',c:['Teresina','Parnaíba','Picos','Floriano','Piripiri','Campo Maior','Esperantina','São Raimundo Nonato','Oeiras','Bom Jesus','Corrente','Pedro II']},
+{uf:'CE',n:'Ceará',c:['Fortaleza','Caucaia','Juazeiro do Norte','Maracanaú','Sobral','Crato','Iguatu','Quixadá','Itapipoca','Crateús','Maranguape','Aquiraz','Pacatuba','Russas','Aracati','Canindé','Tianguá','Quixeramobim','Limoeiro do Norte','Barbalha','Icó','Camocim','Acaraú','Morada Nova','Baturité']},
+{uf:'RN',n:'Rio Grande do Norte',c:['Natal','Mossoró','Parnamirim','São Gonçalo do Amarante','Macaíba','Caicó','Açu','Currais Novos','Pau dos Ferros','Nova Cruz','João Câmara','Apodi','Ceará-Mirim']},
+{uf:'PB',n:'Paraíba',c:['João Pessoa','Campina Grande','Patos','Bayeux','Cabedelo','Sousa','Cajazeiras','Guarabira','Sapé','Mamanguape','Pombal','Monteiro','Catolé do Rocha','Princesa Isabel']},
+{uf:'PE',n:'Pernambuco',c:['Recife','Olinda','Jaboatão dos Guararapes','Caruaru','Petrolina','Garanhuns','Vitória de Santo Antão','Serra Talhada','Arcoverde','Cabo de Santo Agostinho','Camaragibe','Igarassu','Santa Cruz do Capibaribe','Gravatá','Salgueiro','Belo Jardim','Goiana','Carpina','Pesqueira','Araripina','Afogados da Ingazeira','Ouricuri','Surubim','Limoeiro','Ipojuca','Belém do São Francisco']},
+{uf:'AL',n:'Alagoas',c:['Maceió','Arapiraca','Palmeira dos Índios','Penedo','União dos Palmares','Delmiro Gouveia','Rio Largo','São Miguel dos Campos','Coruripe','Santana do Ipanema','Marechal Deodoro','Campo Alegre']},
+{uf:'SE',n:'Sergipe',c:['Aracaju','Nossa Senhora do Socorro','Lagarto','Itabaiana','Estância','São Cristóvão','Tobias Barreto','Simão Dias','Propriá','Nossa Senhora da Glória','Itabaianinha','Boquim']},
+{uf:'BA',n:'Bahia',c:['Salvador','Feira de Santana','Vitória da Conquista','Camaçari','Itabuna','Ilhéus','Juazeiro','Lauro de Freitas','Jequié','Teixeira de Freitas','Barreiras','Alagoinhas','Porto Seguro','Paulo Afonso','Santo Antônio de Jesus','Irecê','Guanambi','Simões Filho','Valença','Jacobina','Serrinha','Senhor do Bonfim','Luís Eduardo Magalhães','Brumado','Eunápolis','Itapetinga','Bom Jesus da Lapa','Candeias','Cruz das Almas','Santo Amaro','Ribeira do Pombal','Euclides da Cunha','Seabra','Itaberaba','Livramento de Nossa Senhora','Caetité','Ipiaú','Gandu']},
+{uf:'AC',n:'Acre',c:['Rio Branco','Cruzeiro do Sul','Sena Madureira','Tarauacá','Feijó','Brasiléia','Xapuri','Senador Guiomard','Plácido de Castro','Epitaciolândia','Mâncio Lima']},
+{uf:'AP',n:'Amapá',c:['Macapá','Laranjal do Jari','Oiapoque','Porto Grande','Mazagão','Tartarugalzinho','Vitória do Jari','Pedra Branca do Amapari']},
+{uf:'RR',n:'Roraima',c:['Boa Vista','Rorainópolis','Caracaraí','Pacaraima','Mucajaí','Alto Alegre']},
+{uf:'RO',n:'Rondônia',c:['Porto Velho','Ji-Paraná','Ariquemes','Vilhena','Cacoal','Rolim de Moura','Guajará-Mirim','Jaru','Ouro Preto do Oeste','Pimenta Bueno','Buritis','Machadinho d\'Oeste','Espigão d\'Oeste','Nova Mamoré','Candeias do Jamari','Colorado do Oeste','Cerejeiras']},
+// --- Bloco 4: Centro-Oeste, Distrito Federal e Tocantins ---
+{uf:'MT',n:'Mato Grosso',c:['Cuiabá','Várzea Grande','Rondonópolis','Sinop','Tangará da Serra','Cáceres','Sorriso','Lucas do Rio Verde','Primavera do Leste','Barra do Garças','Alta Floresta','Pontes e Lacerda','Nova Mutum','Campo Verde','Juína','Colniza','Guarantã do Norte','Peixoto de Azevedo','Água Boa','Mirassol d\'Oeste','Campo Novo do Parecis','Diamantino','Juara','Confresa','Poxoréu','Jaciara','Chapada dos Guimarães']},
+{uf:'MS',n:'Mato Grosso do Sul',c:['Campo Grande','Dourados','Três Lagoas','Corumbá','Ponta Porã','Naviraí','Nova Andradina','Aquidauana','Sidrolândia','Maracaju','Paranaíba','Coxim','Amambai','Rio Brilhante','Chapadão do Sul','Cassilândia','Miranda','São Gabriel do Oeste','Ivinhema','Aparecida do Taboado']},
+{uf:'GO',n:'Goiás',c:['Goiânia','Aparecida de Goiânia','Anápolis','Rio Verde','Luziânia','Águas Lindas de Goiás','Valparaíso de Goiás','Senador Canedo','Catalão','Itumbiara','Jataí','Caldas Novas','Planaltina','Novo Gama','Santo Antônio do Descoberto','Goianésia','Mineiros','Cidade Ocidental','Inhumas','Quirinópolis','Porangatu','Niquelândia','Uruaçu','Ceres','Morrinhos','Pirenópolis','Goiás Velho','Iporá','Itaberaí','Posse']},
+{uf:'DF',n:'Distrito Federal',c:['Brasília','Taguatinga','Ceilândia','Sobradinho','Samambaia','Águas Claras','Recanto das Emas','Riacho Fundo','Núcleo Bandeirante','Lago Sul','Lago Norte','Vicente Pires','Paranoá','Brazlândia'],a:{'bsb':'Brasília','df':'Brasília'}},
+{uf:'TO',n:'Tocantins',c:['Palmas','Araguaína','Gurupi','Porto Nacional','Paraíso do Tocantins','Colinas do Tocantins','Guaraí','Tocantinópolis','Dianópolis','Miracema do Tocantins','Formoso do Araguaia','Augustinópolis','Taguatinga do Tocantins','Pedro Afonso','Araguatins']},
+// --- Bloco 5: Sudeste ---
+{uf:'SP',n:'São Paulo',c:['São Paulo','Campinas','Santos','Guarulhos','São Bernardo do Campo','Santo André','Osasco','Ribeirão Preto','Sorocaba','São José dos Campos','São José do Rio Preto','Jundiaí','Piracicaba','Bauru','Franca','Limeira','Presidente Prudente','Marília','Araraquara','São Carlos','Taubaté','Americana','Praia Grande','Guarujá','São Vicente','Mogi das Cruzes','Indaiatuba','Rio Claro','Araçatuba','Barretos','Diadema','Carapicuíba','Itaquaquecetuba','Mauá','Suzano','Barueri','Cotia','Sumaré','Hortolândia','Jacareí','Itapetininga','Botucatu','Ourinhos','Assis','Catanduva','Bragança Paulista','Atibaia','Itu','Salto','Valinhos','Votuporanga','Fernandópolis','Lins','Jaú','Avaré','Registro','Caraguatatuba','Ubatuba','São Sebastião','Guaratinguetá','Lorena','Pindamonhangaba','Mogi Mirim','Mogi Guaçu','São João da Boa Vista','Bebedouro','Sertãozinho','Birigui','Andradina','Dracena','Tupã','Ilha Solteira'],a:{'sampa':'São Paulo','abc':'Santo André','baixada santista':'Santos'}},
+{uf:'RJ',n:'Rio de Janeiro',c:['Rio de Janeiro','Niterói','São Gonçalo','Duque de Caxias','Nova Iguaçu','Campos dos Goytacazes','Petrópolis','Volta Redonda','Macaé','Cabo Frio','Teresópolis','Nova Friburgo','Angra dos Reis','Resende','Barra Mansa','Belford Roxo','São João de Meriti','Magé','Itaboraí','Maricá','Araruama','Rio das Ostras','Itaperuna','Três Rios','Valença','Barra do Piraí','Paraty','Saquarema','Búzios','Queimados','Nilópolis','Itaguaí','Seropédica','São Pedro da Aldeia','Vassouras','Santo Antônio de Pádua'],a:{'rio':'Rio de Janeiro','baixada fluminense':'Duque de Caxias'}},
+{uf:'MG',n:'Minas Gerais',c:['Belo Horizonte','Contagem','Betim','Uberlândia','Juiz de Fora','Montes Claros','Uberaba','Governador Valadares','Ipatinga','Divinópolis','Sete Lagoas','Poços de Caldas','Varginha','Pouso Alegre','Teófilo Otoni','Barbacena','Patos de Minas','Santa Rita do Sapucaí','Lavras','Itajubá','Conselheiro Lafaiete','Ouro Preto','Mariana','Vespasiano','Lagoa Santa','Confins','Nova Lima','Ribeirão das Neves','Santa Luzia','Sabará','Ibirité','Araxá','Passos','Muriaé','Ubá','Caratinga','Curvelo','Paracatu','Itabira','João Monlevade','Coronel Fabriciano','Timóteo','Manhuaçu','Alfenas','Três Corações','São João del-Rei','Itaúna','Pará de Minas','Unaí','Janaúba','Januária','Pirapora','Diamantina','Ituiutaba','Araguari','Frutal','Viçosa','Cataguases','Leopoldina','Ponte Nova','Guaxupé','São Lourenço','Caxambu','Bom Despacho','Nanuque','Almenara','Capelinha','Salinas','Taiobeiras','Bocaiúva','Itaobim','Pedra Azul','Aimorés','Mantena','Visconde do Rio Branco','Além Paraíba','Santos Dumont','Brumadinho','Itabirito','Congonhas','Matozinhos','Pedro Leopoldo'],a:{'bh':'Belo Horizonte','beaga':'Belo Horizonte','sapucai':'Santa Rita do Sapucaí'}},
+{uf:'ES',n:'Espírito Santo',c:['Vitória','Vila Velha','Cariacica','Cachoeiro de Itapemirim','Linhares','Colatina','Guarapari','São Mateus','Aracruz','Nova Venécia','Barra de São Francisco','Santa Maria de Jetibá','Domingos Martins','Marataízes','Itapemirim','Anchieta','Afonso Cláudio','Venda Nova do Imigrante','Iúna','Baixo Guandu','Conceição da Barra'],a:{'grande vitoria':'Vitória'}},
+// --- Bloco 6: Sul ---
+{uf:'PR',n:'Paraná',c:['Curitiba','Londrina','Maringá','Ponta Grossa','Cascavel','Foz do Iguaçu','São José dos Pinhais','Colombo','Guarapuava','Paranaguá','Apucarana','Toledo','Campo Mourão','Umuarama','Arapongas','Pato Branco','Francisco Beltrão','Araucária','Pinhais','Cambé','Paranavaí','Sarandi','Telêmaco Borba','Castro','Cianorte','Rolândia','Irati','União da Vitória','Ibiporã','Medianeira','Marechal Cândido Rondon','Palmas','Prudentópolis','Cornélio Procópio','Jacarezinho','Santo Antônio da Platina','Bandeirantes','Ivaiporã','Laranjeiras do Sul','Dois Vizinhos','Matinhos','Guaratuba','Rio Negro','Campo Largo','Fazenda Rio Grande','Almirante Tamandaré']},
+{uf:'SC',n:'Santa Catarina',c:['Florianópolis','Joinville','Blumenau','São José','Chapecó','Itajaí','Criciúma','Jaraguá do Sul','Lages','Palhoça','Balneário Camboriú','Brusque','Tubarão','Concórdia','Joaçaba','Rio do Sul','Caçador','Camboriú','Navegantes','Içara','São Bento do Sul','Mafra','Canoinhas','Videira','Xanxerê','São Miguel do Oeste','Araranguá','Laguna','Imbituba','Indaial','Gaspar','Biguaçu','Timbó','Porto União','Curitibanos','Campos Novos','Fraiburgo','Herval d\'Oeste','Itapema','Bombinhas','São Francisco do Sul','Garopaba','Urussanga','Orleans','Braço do Norte','Sombrio','Maravilha','Pinhalzinho','Xaxim'],a:{'floripa':'Florianópolis','bc':'Balneário Camboriú'}},
+{uf:'RS',n:'Rio Grande do Sul',c:['Porto Alegre','Caxias do Sul','Pelotas','Canoas','Santa Maria','Gravataí','Viamão','Novo Hamburgo','São Leopoldo','Rio Grande','Passo Fundo','Santa Cruz do Sul','Bento Gonçalves','Erechim','Uruguaiana','Santana do Livramento','Bagé','Ijuí','Santo Ângelo','Lajeado','Cruz Alta','Gramado','Canela','Alvorada','Cachoeirinha','Sapucaia do Sul','Esteio','Guaíba','Sapiranga','Campo Bom','Venâncio Aires','Cachoeira do Sul','Carazinho','Santa Rosa','Frederico Westphalen','Vacaria','Farroupilha','Garibaldi','Montenegro','Taquara','Osório','Tramandaí','Capão da Canoa','Torres','Camaquã','São Gabriel','Alegrete','São Borja','Itaqui','Rosário do Sul','Dom Pedrito','Palmeira das Missões','Três Passos','São Luiz Gonzaga','Soledade','Nova Prata','Flores da Cunha','Veranópolis','Lagoa Vermelha','Jaguarão','Canguçu','São Lourenço do Sul'],a:{'poa':'Porto Alegre','serra gaucha':'Caxias do Sul'}},
+];
+const BR_UF=Object.fromEntries(BR_GEO.map(x=>[x.uf,x]));
+const ALL_ST=['Acre','Alagoas','Amapá','Amazonas','Bahia','Ceará','Distrito Federal','Espírito Santo','Goiás','Maranhão','Mato Grosso','Mato Grosso do Sul','Minas Gerais','Pará','Paraíba','Paraná','Pernambuco','Piauí','Rio de Janeiro','Rio Grande do Norte','Rio Grande do Sul','Rondônia','Roraima','Santa Catarina','São Paulo','Sergipe','Tocantins'];
+const BR_STATE_N=ALL_ST.map(nm);
+const ST_DA=['Bahia','Paraíba'],ST_DE=['Alagoas','Goiás','Minas Gerais','Pernambuco','Rondônia','Roraima','Santa Catarina','São Paulo','Sergipe'];
+const stPrep=n=>ST_DA.includes(n)?'da':ST_DE.includes(n)?'de':'do';
+const stTitle=(n,more)=>LANG==='pt-BR'?`${more?'Mais rádios':'Rádios'} ${stPrep(n)} ${n}`:L(more?'Mais rádios de {0}':'Rádios de {0}',n);
+// Rádios do TuneIn: o local vem como "Cidade, Brazil"
+const tiCity=s=>{const m=(s.sub||'').match(/^([^,]{2,40}),\s*(brazil|brasil)$/i);return m?nm(m[1]):null};
+const tiInCity=(s,ck)=>{const c=tiCity(s);return c?c===ck:nm(s.name).includes(ck)};
+const tiInState=(s,st)=>{const c=tiCity(s);if(c)return c===nm(st.n)||st.c.some(x=>nm(x)===c);
+  const t=' '+(s.name||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ')+' ';
+  return st.c.some(x=>t.includes(' '+x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ')+' '))};
+// Descobre se a busca é um estado ou uma cidade conhecida
+function parsePlace(q){
+  const k=nm(q);if(!k)return null;
+  for(const st of BR_GEO){
+    if(k===nm(st.n)||(q.trim().length===2&&k===st.uf.toLowerCase())||k==='estadodo'+nm(st.n)||k==='estadoda'+nm(st.n)||k==='estadode'+nm(st.n))return {type:'state',st};
+  }
+  for(const st of BR_GEO){
+    const al=Object.entries(st.a||{}).find(([x])=>nm(x)===k);if(al)return {type:'city',st,city:al[1]};
+    const c=st.c.find(x=>nm(x)===k);if(c)return {type:'city',st,city:c};
+  }
+  // "Belém PA", "Belém do Pará", "Manaus - AM"
+  const m=q.match(/^(.*?)[\s,\-\/]+(?:do |da |de )?([A-Za-zÀ-ú ]+)$/);
+  if(m){const st=BR_GEO.find(x=>nm(m[2])===nm(x.n)||nm(m[2])===x.uf.toLowerCase());
+    if(st){const c=st.c.find(x=>nm(x)===nm(m[1]));if(c)return {type:'city',st,city:c}}}
+  return null;
+}
+// O estado da rádio é exatamente este? ("Pará" não pode virar "Paraná" nem "Paraíba")
+const stN=x=>nm(x).replace(/^estado(do|da|de)/,'').replace(/(brazil|brasil)$/,'');
+function inState(s,st){
+  const v=stN(s.state||'');if(!v)return false;const t=nm(st.n);
+  if(v===t||v===st.uf.toLowerCase()||st.c.some(c=>v===nm(c)))return true;
+  if(v.includes(t))return !BR_STATE_N.some(o=>o!==t&&o.includes(t)&&v.includes(o));
+  return false;
+}
+const RBq=p=>api(`/json/stations/search?${p}&order=clickcount&reverse=true&hidebroken=true`).catch(()=>[]);
+const dedupe=()=>{const ids=new Set(),nms=new Set();return s=>{const n=nm(s.name).replace(/^(radio|web|webradio)/,'');if(ids.has(s.id)||(n&&nms.has(n)))return false;ids.add(s.id);if(n)nms.add(n);return true}};
+// Todas as rádios de um estado
+async function stateStations(st){
+  const plain=st.n.normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const big=st.c.slice(0,4);
+  const [a,b,c,...ti]=await Promise.all([
+    RBq(`state=${encodeURIComponent(st.n)}&countrycode=BR&limit=400`),
+    plain!==st.n?RBq(`state=${encodeURIComponent(plain)}&countrycode=BR&limit=400`):Promise.resolve([]),
+    RBq(`state=${st.uf}&countrycode=BR&stateExact=true&limit=100`),
+    tuneSearch(st.n),...big.map(x=>tuneSearch(x))]);
+  const ok=dedupe(),cityN=st.c.map(nm).concat(nm(st.n));
+  const rb=[...a,...b,...c].map(slim).filter(s=>inState(s,st)&&ok(s));
+  const tt=ti.flat().filter(s=>tiInState(s,st)&&ok(s));
+  return [...rb,...tt];
+}
+// Rádios de uma cidade: no mapa (até 60 km) + nome com a cidade; depois o resto do estado
+async function cityStations(city,st,key){
+  const g=await geocode(st?`${city}, ${st.n}, Brasil`:city,!!st);
+  const ck=nm(city);
+  const [near,named,ti,stAll]=await Promise.all([
+    g?RBq(`geo_lat=${g.lat}&geo_long=${g.lon}&geo_distance=60000&has_geo_info=true&limit=200`):Promise.resolve([]),
+    RBq(`name=${encodeURIComponent(city)}&limit=100`),
+    tuneSearch(city),
+    st?stateStations(st):Promise.resolve([])]);
+  const ok=dedupe(),inCity=[];
+  const geo=near.map(slim).map(s=>(s.km=kmBetween(g.lat,g.lon,s.lat,s.lon),s)).filter(s=>s.km<=60).sort((x,y)=>x.km-y.km);
+  const hasCity=s=>nm(s.name+' '+(s.sub||'')+' '+(s.state||'')).includes(ck);
+  for(const s of named.map(slim))if(hasCity(s)&&(!st||inState(s,st)||!s.state)&&ok(s))inCity.push(s);
+  for(const s of geo)if(ok(s))inCity.push(s);
+  for(const s of ti)if(tiInCity(s,ck)&&ok(s))inCity.push(s);
+  for(const s of stAll)if((s.tunein?tiInCity(s,ck):hasCity(s))&&ok(s))inCity.push(s);
+  const rest=st?stAll.filter(ok):[];
+  if(rest.length)rest[0]._sep=stTitle(st.n,true);
+  // rede de segurança: rádios de outros lugares que têm o nome pesquisado no nome
+  const others=named.map(slim).filter(s=>nm(s.name).includes(ck)&&ok(s));
+  if(others.length)others[0]._sep=L('Outras rádios com "{0}" no nome',city);
+  return [...inCity,...rest,...others];
+}
 async function search(q){
   const my=++qSeq;tab='busca';$('#addUrl').classList.remove('vis');$('#sync').classList.remove('vis');
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('on'));
-  $('#lbl').textContent=L('Resultados para "{0}"',q);
   list.innerHTML=`<div class="msg">${L('Procurando…')}</div>`;
   try{
-    const e=encodeURIComponent(q);
-    const base=q.replace(/^r[aá]dio\s+/i,'').trim()||q;
-    const names=[...new Set([q,base,base.replace(/\s+/g,''),base.replace(/\s*(fm|am|web)$/i,'').trim()].filter(x=>x&&x.length>=2))];
-    const RB=p=>api(`/json/stations/search?${p}&order=clickcount&reverse=true&hidebroken=true`).catch(()=>[]);
-    const geoP=geocode(q);
-    const [lists,ti,g]=await Promise.all([
-      Promise.all([...names.map(n=>RB(`name=${encodeURIComponent(n)}&limit=60`)),RB(`state=${e}&limit=60`),RB(`tag=${e}&limit=40`)]),
-      tuneSearch(q),geoP]);
-    if(my!==qSeq)return;
-    let near=[],st=[];
-    if(g){
-      [near,st]=await Promise.all([
-        RB(`geo_lat=${g.lat}&geo_long=${g.lon}&geo_distance=60000&has_geo_info=true&limit=150`),
-        g.state?RB(`state=${encodeURIComponent(g.state)}${g.cc?`&countrycode=${g.cc}`:''}&limit=80`):Promise.resolve([])]);
-      if(my!==qSeq)return;
+    const place=parsePlace(q);
+    const key=nm(q.replace(/^r[aá]dio\s+/i,''));
+    let out=[];
+    const extra=EXTRA_ST.filter(s=>nm(s.name+' '+s.state+' '+s.city).includes(key));
+    if(place&&place.type==='state'){
+      $('#lbl').textContent=stTitle(place.st.n);
+      out=await stateStations(place.st);
+    }else if(place){
+      $('#lbl').textContent=LANG==='pt-BR'&&ALL_ST.includes(place.city)?`Rádios ${stPrep(place.city)} ${place.city} e região`:L('Rádios de {0} e região',place.city);
+      out=await cityStations(place.city,place.st,key);
+    }else{
+      $('#lbl').textContent=L('Resultados para "{0}"',q);
+      // nome de rádio, estilo ou cidade de fora do Brasil
+      const base=q.replace(/^r[aá]dio\s+/i,'').trim()||q;
+      const names=[...new Set([q,base,base.replace(/\s+/g,''),base.replace(/\s*(fm|am|web)$/i,'').trim()].filter(x=>x&&x.length>=2))];
+      const [lists,tag,ti]=await Promise.all([Promise.all(names.map(n=>RBq(`name=${encodeURIComponent(n)}&limit=80`))),RBq(`tag=${encodeURIComponent(q)}&limit=40`),tuneSearch(q)]);
+      const ok=dedupe(),hit=s=>nm(s.name+' '+(s.sub||'')).includes(key);
+      const rb=lists.flat().map(slim);
+      out=[...rb.filter(s=>hit(s)&&ok(s)),...ti.filter(s=>hit(s)&&ok(s)),...tag.map(slim).filter(ok)];
+      if(out.length<5&&q.length>=3){
+        const g=await geocode(q,false);
+        if(g&&my===qSeq){$('#lbl').textContent=L('Rádios de {0} e região',q);out=out.concat(await cityStations(q,null,key))}
+      }
     }
-    const key=nm(base),seen=new Set(),names2=new Set(),out=[];
-    const add=s=>{const n=nm(s.name).replace(/^radio/,'');if(seen.has(s.id)||(n&&names2.has(n)))return;seen.add(s.id);if(n)names2.add(n);out.push(s)};
-    const hit=s=>nm(s.name+' '+(s.state||'')+' '+(s.sub||'')+' '+(s.city||'')).includes(key);
-    for(const s of EXTRA_ST)if(hit(s))add({...s});
-    const rb=lists.flat().map(slim);
-    const geo=near.map(slim).map(s=>(s.lat!=null&&s.lon!=null&&(s.km=kmBetween(g.lat,g.lon,s.lat,s.lon)),s)).sort((x,y)=>(x.km??1e9)-(y.km??1e9));
-    // ordem: nome bate com a busca → rádios da cidade no mapa → TuneIn → resto do estado / estilo
-    rb.filter(hit).forEach(add);
-    geo.forEach(add);
-    ti.filter(hit).forEach(add);
-    ti.forEach(add);
-    rb.forEach(add);
-    st.map(slim).forEach(add);
+    if(my!==qSeq)return;
+    const ok=dedupe();
+    out=[...extra,...out].filter(ok);
     render(out,L('Nada encontrado. Tente outro nome.'));
-  }catch{if(my===qSeq)list.innerHTML=`<div class="msg">${L('Sem conexão. Tente de novo.')}</div>`}
+  }catch(e){if(my===qSeq)list.innerHTML=`<div class="msg">${L('Sem conexão. Tente de novo.')}</div>`}
+}
+// Aba Brasil: chips dos 27 estados
+const UFS=[['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']];
+const ufBar=uf=>`<div class="cities"><button data-uf="" class="${uf?'':'on'}">${L('Todo o Brasil')}</button>${UFS.map(([c,n])=>`<button data-uf="${c}" class="${uf===c?'on':''}" title="${esc(n)}">${c}</button>`).join('')}</div>`;
+let ufSeq=0;
+async function brState(uf){
+  const my=++ufSeq;save('mfm_uf',uf);
+  const st=uf&&(BR_UF[uf]||{uf,n:(UFS.find(x=>x[0]===uf)||[])[1],c:[]});
+  $('#lbl').textContent=st?stTitle(st.n):L('Mais ouvidas do Brasil');
+  list.innerHTML=ufBar(uf)+`<div class="msg">${L('Sintonizando…')}</div>`;
+  const rows=st?await stateStations(st):(await RBq('countrycode=BR&limit=100')).map(slim);
+  if(my!==ufSeq||tab!=='BR')return;
+  render(rows,L('Nada encontrado.'));
+  list.insertAdjacentHTML('afterbegin',ufBar(uf));
+  list.querySelector('.cities .on')?.scrollIntoView({inline:'center',block:'nearest'});
 }
 
 // Geolocalização: acha rádios num raio crescente ao redor de você
