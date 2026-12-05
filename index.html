@@ -246,7 +246,7 @@ en:{
 'Seu código de favoritos':'Your favorites code','Copie e mande pra você mesmo (WhatsApp, e-mail…). No outro aparelho, abra o MALTAFM → ⇄ Sincronizar → Colar.':'Copy it and send it to yourself (message, email…). On the other device, open MALTAFM → ⇄ Sync → Paste.','Copiar código':'Copy code','Código copiado! Agora é só colar no WhatsApp':'Code copied! Now paste it wherever you like','Segure o dedo no código pra copiar':'Long-press the code to copy it',
 'Colar favoritos':'Paste favorites','Cole o código que começa com MALTAFM1:':'Paste the code that starts with MALTAFM1:','Juntar com os meus':'Merge with mine','Substituir tudo':'Replace all','Código inválido. Confira se copiou ele inteiro':'Invalid code. Make sure you copied all of it','{0} favoritas importadas!':'{0} favorites imported!',
 'Adicionar rádio por link':'Add a station by link','Cole o link da transmissão (termina em .mp3, .aac, .m3u8 ou parecido).':'Paste the stream link (ends in .mp3, .aac, .m3u8 or similar).','Nome da rádio':'Station name','Ex: Minha Rádio FM':'e.g. My Radio FM','Link da transmissão':'Stream link','Link do logo (opcional)':'Logo link (optional)','Adicionar':'Add','Preencha o nome e um link que comece com http':'Enter a name and a link starting with http','Rádio adicionada!':'Station added!',
-'Nenhuma TV encontrada na mesma rede Wi-Fi':'No TV found on the same Wi-Fi network','Montando suas favoritas…':'Setting up your favorites…','Idioma':'Language','Escolha o idioma':'Choose language','Feito em Belo Horizonte, Brasil 🇧🇷':'Made in Belo Horizonte, Brazil'
+'Nenhuma TV encontrada na mesma rede Wi-Fi':'No TV found on the same Wi-Fi network','Montando suas favoritas…':'Setting up your favorites…','Idioma':'Language','Todo o Brasil':'All of Brazil','Rádios de {0}':'Stations in {0}','Escolha o idioma':'Choose language','Feito em Belo Horizonte, Brasil 🇧🇷':'Made in Belo Horizonte, Brazil'
 },
 es:{
 'MALTAFM — Rádios do mundo todo, em todo lugar':'MALTAFM — Radios de todo el mundo, en todas partes','Busque rádios, cidades ou estilos':'Busca radios, ciudades o géneros','Limpar busca':'Borrar búsqueda',
@@ -264,7 +264,7 @@ es:{
 'Seu código de favoritos':'Tu código de favoritos','Copie e mande pra você mesmo (WhatsApp, e-mail…). No outro aparelho, abra o MALTAFM → ⇄ Sincronizar → Colar.':'Cópialo y envíatelo (WhatsApp, correo…). En el otro dispositivo, abre MALTAFM → ⇄ Sincronizar → Pegar.','Copiar código':'Copiar código','Código copiado! Agora é só colar no WhatsApp':'¡Código copiado! Ahora pégalo donde quieras','Segure o dedo no código pra copiar':'Mantén pulsado el código para copiarlo',
 'Colar favoritos':'Pegar favoritos','Cole o código que começa com MALTAFM1:':'Pega el código que empieza con MALTAFM1:','Juntar com os meus':'Combinar con los míos','Substituir tudo':'Reemplazar todo','Código inválido. Confira se copiou ele inteiro':'Código inválido. Revisa que lo copiaste completo','{0} favoritas importadas!':'¡{0} favoritas importadas!',
 'Adicionar rádio por link':'Agregar radio por enlace','Cole o link da transmissão (termina em .mp3, .aac, .m3u8 ou parecido).':'Pega el enlace de la transmisión (termina en .mp3, .aac, .m3u8 o similar).','Nome da rádio':'Nombre de la radio','Ex: Minha Rádio FM':'Ej.: Mi Radio FM','Link da transmissão':'Enlace de la transmisión','Link do logo (opcional)':'Enlace del logo (opcional)','Adicionar':'Agregar','Preencha o nome e um link que comece com http':'Escribe un nombre y un enlace que empiece con http','Rádio adicionada!':'¡Radio agregada!',
-'Nenhuma TV encontrada na mesma rede Wi-Fi':'No se encontró ninguna TV en la misma red Wi-Fi','Montando suas favoritas…':'Preparando tus favoritas…','Idioma':'Idioma','Escolha o idioma':'Elige el idioma','Feito em Belo Horizonte, Brasil 🇧🇷':'Hecho en Belo Horizonte, Brasil'
+'Nenhuma TV encontrada na mesma rede Wi-Fi':'No se encontró ninguna TV en la misma red Wi-Fi','Montando suas favoritas…':'Preparando tus favoritas…','Idioma':'Idioma','Todo o Brasil':'Todo Brasil','Rádios de {0}':'Radios de {0}','Escolha o idioma':'Elige el idioma','Feito em Belo Horizonte, Brasil 🇧🇷':'Hecho en Belo Horizonte, Brasil'
 }};
 const detectLang=()=>{const n=(navigator.language||'pt-BR').toLowerCase();return n.startsWith('es')?'es':n.startsWith('en')?'en':'pt-BR'};
 let LANG=load('mfm_lang',null)||detectLang();
@@ -363,6 +363,7 @@ async function show(t){
   $('#addUrl').classList.toggle('vis',t==='fav');$('#sync').classList.toggle('vis',t==='fav');
   $('#lbl').textContent=L({fav:'Suas favoritas',CA:'Mais ouvidas do Canadá',BR:'Mais ouvidas do Brasil',US:'Mais ouvidas dos EUA',busca:'Resultados da busca',perto:'Rádios perto de você'}[t]);
   if(t==='perto')return nearby();
+  if(t==='BR')return brState(load('mfm_uf',null));
   if(t==='fav')return render(favs,L('Nenhuma favorita ainda. Toque na ☆ de uma rádio pra salvar aqui.'));
   if(t==='busca')return recommend();
   list.innerHTML=`<div class="msg">${L('Sintonizando…')}</div>`;
@@ -382,6 +383,30 @@ const EXTRA_ST=[
   {id:'x-d2fm',name:'Rádio D2 FM 95.3',url:'https://centova5.transmissaodigital.com:20155/stream/',img:'https://cdn.tuningaradio.com/20260209/channel_7yALPrEW_24b8ec2957857f34ff71977547e71101.png',cc:'BR',country:'Brazil',state:'Minas Gerais',city:'Santa Rita do Sapucaí',home:'http://www.d2fm.com.br',tags:'pop,adult contemporary',br:0,codec:'',hls:false}
 ];
 let qSeq=0;
+// ===== Brasil: os 27 estados =====
+const UFS=[['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']];
+const ufBar=uf=>`<div class="cities"><button data-uf="" class="${uf?'':'on'}">${L('Todo o Brasil')}</button>${UFS.map(([c,n])=>`<button data-uf="${c}" class="${uf===c?'on':''}" title="${esc(n)}">${c}</button>`).join('')}</div>`;
+let ufSeq=0;
+async function brState(uf){
+  const my=++ufSeq;save('mfm_uf',uf);
+  const name=uf&&(UFS.find(x=>x[0]===uf)||[])[1];
+  $('#lbl').textContent=name?L('Rádios de {0}',name):L('Mais ouvidas do Brasil');
+  list.innerHTML=ufBar(uf)+`<div class="msg">${L('Sintonizando…')}</div>`;
+  const RB=p=>api(`/json/stations/search?${p}&order=clickcount&reverse=true&hidebroken=true`).catch(()=>[]);
+  let rows=[];
+  if(!name)rows=(await RB('countrycode=BR&limit=100')).map(slim);
+  else{
+    const plain=name.normalize('NFD').replace(/[̀-ͯ]/g,'');
+    const [a,b,c,ti]=await Promise.all([RB(`state=${encodeURIComponent(name)}&countrycode=BR&limit=200`),plain!==name?RB(`state=${encodeURIComponent(plain)}&countrycode=BR&limit=200`):Promise.resolve([]),RB(`state=${uf}&countrycode=BR&limit=50`),tuneSearch(name)]);
+    const seen=new Set(),nms=new Set();
+    for(const s of [...[...a,...b,...c].map(slim),...ti]){const n=nm(s.name).replace(/^radio/,'');if(seen.has(s.id)||nms.has(n))continue;seen.add(s.id);nms.add(n);rows.push(s)}
+  }
+  if(my!==ufSeq||tab!=='BR')return;
+  render(rows,L('Nada encontrado.'));
+  list.insertAdjacentHTML('afterbegin',ufBar(uf));
+  list.querySelector('.cities .on')?.scrollIntoView({inline:'center',block:'nearest'});
+}
+
 // ===== Busca ampla =====
 // Junta 3 fontes: catálogo Radio Browser (nome, estado, estilo e mapa), diretório TuneIn e a lista própria.
 // Busca por cidade ("Manaus", "belem", "Parintins") acha a cidade no mapa e traz as rádios num raio de 60 km.
@@ -800,6 +825,7 @@ list.onclick=e=>{
   const f=e.target.closest('[data-f]');if(f){e.stopPropagation();toggleFav(shown[f.dataset.f]);return}
   const r=e.target.closest('[data-i]');if(r)play(shown[r.dataset.i]);
   const c=e.target.closest('[data-c]');if(c)nearby(+c.dataset.c);
+  const u=e.target.closest('[data-uf]');if(u)brState(u.dataset.uf||null);
 };
 list.onkeydown=e=>{if(e.key==='Enter'){const r=e.target.closest('[data-i]');if(r)play(shown[r.dataset.i])}};
 
