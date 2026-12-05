@@ -231,7 +231,7 @@ const FLAG={
 };
 const I18N={
 en:{
-'MALTAFM — Rádios do mundo todo, em todo lugar':'MALTAFM — Radio from all over the world, everywhere','Busque rádios, cidades ou estilos':'Search stations, cities or genres','Limpar busca':'Clear search',
+'MALTAFM — Rádios do mundo todo, em todo lugar':'MALTAFM — Radios from around the world, anywhere, anytime','Busque rádios, cidades ou estilos':'Search stations, cities or genres','Limpar busca':'Clear search',
 '★ Favoritos':'★ Favorites','📍 Perto de mim':'📍 Near me','🍁 Canadá':'🍁 Canada','Brasil':'Brazil','EUA':'USA','⇄ SINCRONIZAR':'⇄ SYNC','Carregando…':'Loading…',
 'Voltar':'Back','Tocando agora':'Now playing','↗ Compartilhar':'↗ Share','📺 Transmitir':'📺 Cast','Anterior':'Previous','Tocar/Pausar':'Play/Pause','Próxima':'Next','Volume':'Volume','Favoritar':'Favorite','Soneca':'Sleep timer',
 'Arrastar pra reordenar':'Drag to reorder','Opções':'Options','Suas favoritas':'Your favorites','Mais ouvidas do Canadá':'Top stations in Canada','Mais ouvidas do Brasil':'Top stations in Brazil','Mais ouvidas dos EUA':'Top stations in the USA','Resultados da busca':'Search results','Rádios perto de você':'Stations near you',
@@ -271,7 +271,12 @@ let LANG=load('mfm_lang',null)||detectLang();
 function L(k,...a){let t=(I18N[LANG]&&I18N[LANG][k])||k;a.forEach((v,i)=>t=t.split(`{${i}}`).join(v));return t}
 function sleepLbl(){const m=[0,15,30,60,90][sleepIdx];
   $('#sleep').textContent=m?L('💤 {0}min',m):L('💤 Off');$('#npSleep').textContent=m?L('💤 Soneca: {0} min',m):L('💤 Soneca: desligada')}
+const LOGO_LANG={en:'logos/app-en.webp',es:'logos/app-es.webp'};
+let PT_LOGO=null;
 function applyLang(){
+  const bl=$('#brandLogo');if(!PT_LOGO)PT_LOGO=bl.src;
+  const want=LOGO_LANG[LANG]&&location.protocol!=='content:'?LOGO_LANG[LANG]:PT_LOGO;
+  if(bl.getAttribute('src')!==want){bl.onerror=()=>{bl.onerror=null;bl.src=PT_LOGO};bl.src=want}
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=L(e.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=L(e.dataset.i18nPh));
