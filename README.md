@@ -1,6 +1,6 @@
 # MALTAFM 📻
 
-**Rádios do mundo tocando em BH.** App de rádio feito em Belo Horizonte, Brasil 🇧🇷.
+**Rádios do mundo todo, em todo lugar.** App de rádio feito com orgulho em Belo Horizonte, Brasil 🇧🇷.
 
 ▶ Abra: https://vossamalteza.github.io/maltafm/
 
