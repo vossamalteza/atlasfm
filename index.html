@@ -381,6 +381,7 @@ async function recommend(){
 }
 // Rádios que não estão (ou estão com nome diferente) no catálogo aberto
 const EXTRA_ST=[
+  {id:'x-ouroverde',name:'Ouro Verde FM 105.5 Easy',url:'https://8522.brasilstream.com.br/stream?origem=site',img:'',cc:'BR',country:'Brazil',state:'Paraná',city:'Curitiba',home:'https://ouroverdefm.com.br',tags:'easy listening,adult contemporary,flashback',br:0,codec:'',hls:false},
   {id:'x-d2fm',name:'Rádio D2 FM 95.3',url:'https://centova5.transmissaodigital.com:20155/stream/',img:'https://cdn.tuningaradio.com/20260209/channel_7yALPrEW_24b8ec2957857f34ff71977547e71101.png',cc:'BR',country:'Brazil',state:'Minas Gerais',city:'Santa Rita do Sapucaí',home:'http://www.d2fm.com.br',tags:'pop,adult contemporary',br:0,codec:'',hls:false}
 ];
 let qSeq=0;
@@ -497,7 +498,8 @@ async function stateStations(st){
   const ok=dedupe(),cityN=st.c.map(nm).concat(nm(st.n));
   const rb=[...a,...b,...c].map(slim).filter(s=>inState(s,st)&&ok(s));
   const tt=ti.flat().filter(s=>tiInState(s,st)&&ok(s));
-  return [...rb,...tt];
+  const ex=EXTRA_ST.filter(s=>inState(s,st)&&ok(s)).map(s=>({...s}));
+  return [...ex,...rb,...tt];
 }
 // Rádios de uma cidade: no mapa (até 60 km) + nome com a cidade; depois o resto do estado
 async function cityStations(city,st,key){
@@ -511,6 +513,7 @@ async function cityStations(city,st,key){
   const ok=dedupe(),inCity=[];
   const geo=near.map(slim).map(s=>(s.km=kmBetween(g.lat,g.lon,s.lat,s.lon),s)).filter(s=>s.km<=60).sort((x,y)=>x.km-y.km);
   const hasCity=s=>nm(s.name+' '+(s.sub||'')+' '+(s.state||'')).includes(ck);
+  for(const s of EXTRA_ST)if(nm(s.city||'')===ck&&ok(s))inCity.push({...s});
   for(const s of named.map(slim))if(hasCity(s)&&(!st||inState(s,st)||!s.state)&&ok(s))inCity.push(s);
   for(const s of geo)if(ok(s))inCity.push(s);
   for(const s of ti)if(tiInCity(s,ck)&&ok(s))inCity.push(s);
