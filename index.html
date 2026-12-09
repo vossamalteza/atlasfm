@@ -381,6 +381,7 @@ async function recommend(){
 }
 // Rádios que não estão (ou estão com nome diferente) no catálogo aberto
 const EXTRA_ST=[
+  {id:'x-favela-bh',name:'Rádio Autêntica Favela FM',url:'https://s30.maxcast.com.br:8114/live',img:'https://radiofavelafm.com.br/imagens/logo_aut.png',cc:'BR',country:'Brazil',state:'Minas Gerais',city:'Belo Horizonte',home:'http://radiofavelafm.com.br',tags:'106.7,favela 106.7,rádio favela,comunitária,pagode,samba,rap,black music',br:128,codec:'MP3',hls:false},
   {id:'x-ouroverde',name:'Ouro Verde FM 105.5 Easy',url:'https://8522.brasilstream.com.br/stream?origem=site',img:'',cc:'BR',country:'Brazil',state:'Paraná',city:'Curitiba',home:'https://ouroverdefm.com.br',tags:'easy listening,adult contemporary,flashback',br:0,codec:'',hls:false},
   {id:'x-d2fm',name:'Rádio D2 FM 95.3',url:'https://centova5.transmissaodigital.com:20155/stream/',img:'https://cdn.tuningaradio.com/20260209/channel_7yALPrEW_24b8ec2957857f34ff71977547e71101.png',cc:'BR',country:'Brazil',state:'Minas Gerais',city:'Santa Rita do Sapucaí',home:'http://www.d2fm.com.br',tags:'pop,adult contemporary',br:0,codec:'',hls:false}
 ];
@@ -533,7 +534,7 @@ async function search(q){
     const place=parsePlace(q);
     const key=nm(q.replace(/^r[aá]dio\s+/i,''));
     let out=[];
-    const extra=EXTRA_ST.filter(s=>nm(s.name+' '+s.state+' '+s.city).includes(key));
+    const extra=EXTRA_ST.filter(s=>nm(s.name+' '+(s.tags||'')+' '+s.state+' '+s.city).includes(key));
     if(place&&place.type==='state'){
       $('#lbl').textContent=stTitle(place.st.n);
       out=await stateStations(place.st);
