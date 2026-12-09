@@ -1,6 +1,6 @@
 {
-  "name": "MALTAFM — Rádios do mundo todo, em todo lugar",
-  "short_name": "MALTAFM",
+  "name": "Atlas FM — Rádios do mundo todo, em todo lugar",
+  "short_name": "Atlas FM",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
